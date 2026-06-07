@@ -1,0 +1,215 @@
+=== ADMIN QUICK POSTMAN GUIDE ===
+
+=== 1. ADMIN LOGIN ===
+
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+Body:
+{
+  "email": "admin@cropdeal.com",
+  "password": "admin@123"
+}
+
+Response:
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "role": "ADMIN",
+  "email": "admin@cropdeal.com"
+}
+
+Copy the token and use as: Authorization: Bearer {{token}}
+
+---
+
+=== 2. CHECK FARMERS (Examples) ===
+
+Get All Farmers
+GET http://localhost:8080/api/farmers
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Farmer #1
+GET http://localhost:8080/api/farmers/1
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Farmer #2
+GET http://localhost:8080/api/farmers/2
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Farmer #3
+GET http://localhost:8080/api/farmers/3
+Headers:
+  Authorization: Bearer {{token}}
+
+Search Farmers by Crop Type
+GET http://localhost:8080/api/farmers?cropType=Tomato
+Headers:
+  Authorization: Bearer {{token}}
+
+---
+
+=== 3. CHECK DEALERS (Examples) ===
+
+Get All Dealers
+GET http://localhost:8080/api/dealers
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Dealer #1
+GET http://localhost:8080/api/dealers/1
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Dealer #2
+GET http://localhost:8080/api/dealers/2
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Dealer #3
+GET http://localhost:8080/api/dealers/3
+Headers:
+  Authorization: Bearer {{token}}
+
+Search Dealers by Location
+GET http://localhost:8080/api/dealers?location=Chennai
+Headers:
+  Authorization: Bearer {{token}}
+
+---
+
+=== 4. ADMIN REPORTS ===
+
+Create Report
+POST http://localhost:8080/api/admin/reports
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "orderNumber": "ORD001",
+  "type": "SALES",
+  "reportDate": "2026-05-11",
+  "generatedBy": "admin@cropdeal.com",
+  "summary": "Monthly sales report for May 2026"
+}
+
+Get All Reports
+GET http://localhost:8080/api/admin/reports
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Reports by Type (SALES)
+GET http://localhost:8080/api/admin/reports?type=SALES
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Reports by Date Range
+GET http://localhost:8080/api/admin/reports?from=2026-01-01&to=2026-12-31
+Headers:
+  Authorization: Bearer {{token}}
+
+---
+
+=== 5. DEALER RATINGS ===
+
+Add Rating for Dealer #1
+POST http://localhost:8080/api/admin/ratings
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "dealerId": 1,
+  "farmerId": 1,
+  "rating": 5,
+  "review": "Excellent dealer, very professional and reliable"
+}
+
+Add Rating for Dealer #2
+POST http://localhost:8080/api/admin/ratings
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "dealerId": 2,
+  "farmerId": 2,
+  "rating": 4,
+  "review": "Good dealer, fast payment processing"
+}
+
+Get All Ratings
+GET http://localhost:8080/api/admin/ratings
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Ratings for Dealer #1
+GET http://localhost:8080/api/admin/ratings/dealer/1
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Ratings for Dealer #2
+GET http://localhost:8080/api/admin/ratings/dealer/2
+Headers:
+  Authorization: Bearer {{token}}
+
+---
+
+=== 6. OTHER ADMIN SERVICES ===
+
+Get All Payments
+GET http://localhost:8080/api/payments
+Headers:
+  Authorization: Bearer {{token}}
+
+Record Payment
+POST http://localhost:8080/api/payments
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "farmerId": 1,
+  "dealerId": 1,
+  "amount": 5000.00,
+  "paymentMethod": "BANK_TRANSFER",
+  "description": "Payment for Tomato crop"
+}
+
+Get Farmer Receipts
+GET http://localhost:8080/api/payments/receipts/farmer/1
+Headers:
+  Authorization: Bearer {{token}}
+
+Get Dealer Invoices
+GET http://localhost:8080/api/payments/invoices/dealer/1
+Headers:
+  Authorization: Bearer {{token}}
+
+Admin Health Check
+GET http://localhost:8080/api/admin/health
+Headers:
+  Authorization: Bearer {{token}}
+
+---
+
+=== QUICK WORKFLOW ===
+
+1. Login as Admin → Get token
+2. Check Farmers (GET /api/farmers/1, /api/farmers/2, /api/farmers/3)
+3. Check Dealers (GET /api/dealers/1, /api/dealers/2, /api/dealers/3)
+4. Create Report (POST /api/admin/reports)
+5. Add Ratings (POST /api/admin/ratings)
+6. View Payments (GET /api/payments)
+7. Check Health (GET /api/admin/health)
+
+---
+
+=== NOTES ===
+- Admin credentials: admin@cropdeal.com / admin@123
+- Replace {{token}} with actual JWT token from login
+- All endpoints require Authorization header
+- Content-Type: application/json for POST requests
+- Adjust IDs based on actual database records

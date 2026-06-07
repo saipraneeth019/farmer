@@ -1,0 +1,591 @@
+=== ADMIN SERVICE - COMPREHENSIVE POSTMAN URLS ===
+
+=== FARMER MANAGEMENT (via Admin) ===
+
+Get All Farmers
+GET http://localhost:8080/api/farmers
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Farmer by ID
+GET http://localhost:8080/api/farmers/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Farmers by Crop Type
+GET http://localhost:8080/api/farmers?cropType=Tomato
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Search Farmers by Location
+GET http://localhost:8080/api/farmers?location=Hyderabad
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Active Farmers Only
+GET http://localhost:8080/api/farmers?active=true
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Create Farmer Profile (Admin)
+POST http://localhost:8080/api/farmers
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "name": "Ravi Kumar",
+  "email": "farmer1@gmail.com",
+  "phone": "9876543210",
+  "location": "Hyderabad",
+  "cropType": "Tomato",
+  "accountNumber": "ACC001"
+}
+
+Update Farmer Profile (Admin)
+PUT http://localhost:8080/api/farmers/1
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "name": "Ravi Kumar Updated",
+  "email": "farmer1@gmail.com",
+  "phone": "9876543210",
+  "location": "Bangalore",
+  "cropType": "Wheat",
+  "accountNumber": "ACC001"
+}
+
+Toggle Farmer Status (Activate/Deactivate)
+PATCH http://localhost:8080/api/farmers/1/status?active=false
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Delete Farmer (Admin)
+DELETE http://localhost:8080/api/farmers/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== CROP MANAGEMENT (via Admin) ===
+
+Get All Crops
+GET http://localhost:8080/api/crops
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Crop by ID
+GET http://localhost:8080/api/crops/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Crops by Farmer ID
+GET http://localhost:8080/api/crops?farmerId=1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Crops by Category
+GET http://localhost:8080/api/crops?cropCategory=Vegetable
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Available Crops Only
+GET http://localhost:8080/api/crops?status=AVAILABLE
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Publish Crop Listing (Admin)
+POST http://localhost:8080/api/crops
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "cropName": "Tomato",
+  "cropCategory": "Vegetable",
+  "quantity": 100.0,
+  "unit": "kg",
+  "location": "Hyderabad",
+  "status": "AVAILABLE",
+  "farmerId": 1
+}
+
+Update Crop Listing (Admin)
+PUT http://localhost:8080/api/crops/1
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "cropName": "Tomato",
+  "cropCategory": "Vegetable",
+  "quantity": 150.0,
+  "unit": "kg",
+  "location": "Bangalore",
+  "status": "AVAILABLE"
+}
+
+Delete Crop (Admin)
+DELETE http://localhost:8080/api/crops/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== DEALER MANAGEMENT (via Admin) ===
+
+Get All Dealers
+GET http://localhost:8080/api/dealers
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Dealer by ID
+GET http://localhost:8080/api/dealers/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Dealers by Location
+GET http://localhost:8080/api/dealers?location=Chennai
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Dealers by Subscribed Crop Type
+GET http://localhost:8080/api/dealers?subscribedCropType=Tomato
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Active Dealers Only
+GET http://localhost:8080/api/dealers?active=true
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Create Dealer Profile (Admin)
+POST http://localhost:8080/api/dealers
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "name": "Suresh Traders",
+  "email": "dealer1@gmail.com",
+  "phone": "8888888888",
+  "location": "Chennai",
+  "subscribedCropType": "Tomato",
+  "accountNumber": "ACC002"
+}
+
+Update Dealer Profile (Admin)
+PUT http://localhost:8080/api/dealers/1
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "name": "Suresh Traders Updated",
+  "phone": "8888888888",
+  "location": "Mumbai",
+  "subscribedCropType": "Wheat",
+  "accountNumber": "ACC002",
+  "active": true
+}
+
+Subscribe Dealer to Crop Type (Admin)
+POST http://localhost:8080/api/dealers/1/subscribe?cropType=Tomato
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Toggle Dealer Status (Activate/Deactivate)
+PATCH http://localhost:8080/api/dealers/1/status?active=false
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Delete Dealer (Admin)
+DELETE http://localhost:8080/api/dealers/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== ADMIN REPORTS ===
+
+Create Report
+POST http://localhost:8080/api/admin/reports
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "orderNumber": "ORD001",
+  "type": "SALES",
+  "reportDate": "2026-05-11",
+  "generatedBy": "admin@cropdeal.com",
+  "summary": "Monthly sales report"
+}
+
+Get All Reports
+GET http://localhost:8080/api/admin/reports
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Reports by Type
+GET http://localhost:8080/api/admin/reports?type=SALES
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Reports by Date Range
+GET http://localhost:8080/api/admin/reports?from=2026-01-01&to=2026-12-31
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Reports by Generated By (Admin)
+GET http://localhost:8080/api/admin/reports?generatedBy=admin@cropdeal.com
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Report by ID
+GET http://localhost:8080/api/admin/reports/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Update Report
+PUT http://localhost:8080/api/admin/reports/1
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "orderNumber": "ORD001",
+  "type": "SALES",
+  "reportDate": "2026-05-11",
+  "generatedBy": "admin@cropdeal.com",
+  "summary": "Updated monthly sales report"
+}
+
+Delete Report
+DELETE http://localhost:8080/api/admin/reports/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== DEALER RATINGS & REVIEWS ===
+
+Add Dealer Rating/Review
+POST http://localhost:8080/api/admin/ratings
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "dealerId": 1,
+  "farmerId": 1,
+  "rating": 4,
+  "review": "Good dealer, fast delivery"
+}
+
+Get All Ratings
+GET http://localhost:8080/api/admin/ratings
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Ratings by Dealer ID
+GET http://localhost:8080/api/admin/ratings/dealer/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Ratings by Farmer ID
+GET http://localhost:8080/api/admin/ratings/farmer/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Average Rating for Dealer
+GET http://localhost:8080/api/admin/ratings/dealer/1/average
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Rating by ID
+GET http://localhost:8080/api/admin/ratings/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Update Rating/Review
+PUT http://localhost:8080/api/admin/ratings/1
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "dealerId": 1,
+  "farmerId": 1,
+  "rating": 5,
+  "review": "Excellent dealer, highly recommended"
+}
+
+Delete Rating
+DELETE http://localhost:8080/api/admin/ratings/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== TRANSACTION MANAGEMENT (via Admin) ===
+
+Get All Payments
+GET http://localhost:8080/api/payments
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Payment by ID
+GET http://localhost:8080/api/payments/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Payments by Farmer ID
+GET http://localhost:8080/api/payments?farmerId=1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Payments by Dealer ID
+GET http://localhost:8080/api/payments?dealerId=1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Payments by Status
+GET http://localhost:8080/api/payments?status=COMPLETED
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Payments by Date Range
+GET http://localhost:8080/api/payments?from=2026-01-01&to=2026-12-31
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Record Payment
+POST http://localhost:8080/api/payments
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "farmerId": 1,
+  "dealerId": 1,
+  "amount": 5000.00,
+  "paymentMethod": "BANK_TRANSFER",
+  "description": "Payment for Tomato crop"
+}
+
+Get Farmer Receipts
+GET http://localhost:8080/api/payments/receipts/farmer/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Dealer Invoices
+GET http://localhost:8080/api/payments/invoices/dealer/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Receipt by ID
+GET http://localhost:8080/api/payments/receipts/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Invoice by ID
+GET http://localhost:8080/api/payments/invoices/1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== ADMIN HEALTH & STATUS ===
+
+Admin Health Check
+GET http://localhost:8080/api/admin/health
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Admin Service Info
+GET http://localhost:8080/api/admin/info
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get System Statistics
+GET http://localhost:8080/api/admin/statistics
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Total Farmers Count
+GET http://localhost:8080/api/admin/statistics/farmers/count
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Total Dealers Count
+GET http://localhost:8080/api/admin/statistics/dealers/count
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Total Transactions Count
+GET http://localhost:8080/api/admin/statistics/transactions/count
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Total Revenue
+GET http://localhost:8080/api/admin/statistics/revenue/total
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== EXTRA ADMIN OPERATIONS ===
+
+Export Farmers Data (CSV)
+GET http://localhost:8080/api/admin/export/farmers
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Export Dealers Data (CSV)
+GET http://localhost:8080/api/admin/export/dealers
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Export Transactions Data (CSV)
+GET http://localhost:8080/api/admin/export/transactions
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Bulk Update Farmer Status
+POST http://localhost:8080/api/admin/bulk/farmers/status
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "farmerIds": [1, 2, 3],
+  "active": true
+}
+
+Bulk Update Dealer Status
+POST http://localhost:8080/api/admin/bulk/dealers/status
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "dealerIds": [1, 2, 3],
+  "active": true
+}
+
+Get Dashboard Summary
+GET http://localhost:8080/api/admin/dashboard/summary
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Top Rated Dealers
+GET http://localhost:8080/api/admin/dealers/top-rated?limit=10
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Top Selling Farmers
+GET http://localhost:8080/api/admin/farmers/top-sellers?limit=10
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Most Popular Crops
+GET http://localhost:8080/api/admin/crops/popular?limit=10
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Generate Monthly Report
+POST http://localhost:8080/api/admin/reports/generate/monthly
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "month": 5,
+  "year": 2026
+}
+
+Generate Quarterly Report
+POST http://localhost:8080/api/admin/reports/generate/quarterly
+Headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+Body:
+{
+  "quarter": 2,
+  "year": 2026
+}
+
+Get Audit Logs
+GET http://localhost:8080/api/admin/audit-logs
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Audit Logs by User
+GET http://localhost:8080/api/admin/audit-logs?userId=1
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+Get Audit Logs by Date Range
+GET http://localhost:8080/api/admin/audit-logs?from=2026-01-01&to=2026-12-31
+Headers:
+  Authorization: Bearer {{token}}
+Body: (none)
+
+=== NOTES ===
+- Replace {{token}} with actual JWT token from login response
+- All endpoints require ADMIN role authorization
+- Use appropriate HTTP methods (GET, POST, PUT, DELETE, PATCH)
+- Content-Type: application/json for POST/PUT requests
+- Adjust IDs (1, 2, 3, etc.) based on actual database records
+- Date format: YYYY-MM-DD
+- Status values: AVAILABLE, SOLD, PENDING, COMPLETED, FAILED
+- Payment methods: BANK_TRANSFER, CASH, CHEQUE, ONLINE
+- Report types: SALES, INVENTORY, REVENUE, PERFORMANCE, AUDIT

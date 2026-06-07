@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropDeal Microservices - Evaluation Presentation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #1a1a2e; color: #eee; }
+  .slide { display: none; min-height: 100vh; padding: 60px; justify-content: center; align-items: center; flex-direction: column; }
+  .slide.active { display: flex; }
+  .slide-1 { background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047); text-align: center; }
+  .slide-2, .slide-4, .slide-6, .slide-8, .slide-10, .slide-12 { background: #0d1b2a; }
+  .slide-3, .slide-5, .slide-7, .slide-9, .slide-11, .slide-13 { background: #1a1a2e; }
+  h1 { font-size: 52px; color: #fff; margin-bottom: 16px; }
+  h2 { font-size: 36px; color: #66bb6a; margin-bottom: 30px; border-bottom: 2px solid #2e7d32; padding-bottom: 10px; width: 100%; }
+  h3 { font-size: 22px; color: #a5d6a7; margin-bottom: 12px; }
+  p, li { font-size: 18px; line-height: 1.7; color: #ccc; }
+  .subtitle { font-size: 24px; color: #a5d6a7; margin-bottom: 8px; }
+  .badge { display: inline-block; background: #2e7d32; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 14px; margin: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; }
+  .card { background: #162032; border-radius: 12px; padding: 24px; border-left: 4px solid #2e7d32; }
+  .card h3 { color: #66bb6a; }
+  ul { padding-left: 20px; }
+  ul li { margin-bottom: 8px; }
+  .code { background: #0a0a0a; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 14px; color: #a5d6a7; margin: 10px 0; overflow-x: auto; }
+  .nav { position: fixed; bottom: 30px; right: 30px; display: flex; gap: 12px; }
+  .nav button { background: #2e7d32; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .nav button:hover { background: #1b5e20; }
+  .slide-num { position: fixed; bottom: 30px; left: 30px; color: #666; font-size: 14px; }
+  .highlight { color: #66bb6a; font-weight: bold; }
+  .table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .table th { background: #2e7d32; color: #fff; padding: 10px 14px; text-align: left; }
+  .table td { padding: 9px 14px; border-bottom: 1px solid #1e3a2e; color: #ccc; }
+  .table tr:nth-child(even) td { background: #0d1b2a; }
+  .center { text-align: center; }
+  .tag { background: #1b5e20; color: #a5d6a7; padding: 2px 10px; border-radius: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide slide-1 active">
+  <h1>🌾 CropDeal Microservices</h1>
+  <p class="subtitle">A Farm-to-Market Direct Trading Platform</p>
+  <p class="subtitle">Built with Spring Boot · MySQL · Angular · RabbitMQ</p>
+  <br>
+  <div>
+    <span class="badge">Microservices</span>
+    <span class="badge">Spring Boot 3.2</span>
+    <span class="badge">MySQL</span>
+    <span class="badge">Eureka</span>
+    <span class="badge">JWT Security</span>
+    <span class="badge">Swagger</span>
+    <span class="badge">JaCoCo</span>
+    <span class="badge">SonarQube</span>
+    <span class="badge">AOP</span>
+    <span class="badge">DTO Pattern</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: Problem Statement -->
+<div class="slide slide-2">
+  <h2>📋 Problem Statement</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🚜 Farmer Challenges</h3>
+      <ul>
+        <li>High transportation costs to market</li>
+        <li>Long wait times for buyers</li>
+        <li>Unfair pricing due to middlemen</li>
+        <li>Hidden commissions and tolls</li>
+        <li>No transparency in payments</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💡 Our Solution</h3>
+      <ul>
+        <li>Direct Farmer ↔ Dealer connection</li>
+        <li>Publish crops from farm itself</li>
+        <li>Dealers subscribe to crop types</li>
+        <li>Transparent digital payments</li>
+        <li>Auto-generated receipts & invoices</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Architecture -->
+<div class="slide slide-3">
+  <h2>🏗️ Microservices Architecture</h2>
+  <table class="table">
+    <tr><th>Service</th><th>Port</th><th>Responsibility</th><th>Database</th></tr>
+    <tr><td>config-server</td><td>8888</td><td>Externalized Configuration</td><td>—</td></tr>
+    <tr><td>eureka-server</td><td>8761</td><td>Service Registry & Discovery</td><td>—</td></tr>
+    <tr><td>farmer-service</td><td>8081</td><td>Farmer profiles, Crop listings</td><td>farmerdb</td></tr>
+    <tr><td>dealer-service</td><td>8082</td><td>Dealer profiles, Subscriptions</td><td>dealerdb</td></tr>
+    <tr><td>transaction-service</td><td>8083</td><td>Payments, Receipts, Invoices</td><td>transactiondb</td></tr>
+    <tr><td>admin-service</td><td>8084</td><td>Reports, Ratings, User Mgmt</td><td>admindb</td></tr>
+  </table>
+</div>
+
+<!-- SLIDE 4: Design Patterns -->
+<div class="slide slide-4">
+  <h2>🎯 Design Patterns Implemented</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>🔍 Service Discovery</h3>
+      <p>All services register with Eureka. Load-balanced inter-service calls via <span class="highlight">lb://service-name</span></p>
+    </div>
+    <div class="card">
+      <h3>⚙️ Externalized Config</h3>
+      <p>Spring Cloud Config Server reads from <span class="highlight">config-repo/</span> — single source of truth for all configs</p>
+    </div>
+    <div class="card">
+      <h3>📊 CQRS</h3>
+      <p>Separate Command and Query controllers in farmer & dealer services. Admin uses query-only pattern</p>
+    </div>
+    <div class="card">
+      <h3>📝 Event Sourcing</h3>
+      <p>PaymentEvent is append-only. Each payment auto-generates Receipt + Invoice as derived events</p>
+    </div>
+    <div class="card">
+      <h3>🔐 Federated Identity</h3>
+      <p>Login accepts Email+Password OR Facebook Token. JWT issued for stateless authentication</p>
+    </div>
+    <div class="card">
+      <h3>🔄 AOP</h3>
+      <p>Cross-cutting logging concern via <span class="highlight">@Aspect</span>. Logs method entry, exit, execution time, exceptions</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: DTO Pattern -->
+<div class="slide slide-5">
+  <h2>📦 DTO Pattern Implementation</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Request DTOs (Input Validation)</h3>
+      <ul>
+        <li><span class="tag">FarmerRequestDTO</span> — @NotBlank, @Email, @Size, @Pattern</li>
+        <li><span class="tag">DealerRequestDTO</span> — @NotBlank, @Email, @Size, @Pattern</li>
+        <li><span class="tag">CropListingRequestDTO</span> — @NotBlank, @Positive</li>
+        <li><span class="tag">PaymentRequestDTO</span> — @NotNull, @Positive</li>
+        <li><span class="tag">RatingRequestDTO</span> — @Min(1), @Max(5)</li>
+        <li><span class="tag">ReportRequestDTO</span> — @NotBlank, @NotNull</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Response DTOs (Output Safety)</h3>
+      <ul>
+        <li><span class="tag">FarmerResponseDTO</span> — password field excluded</li>
+        <li><span class="tag">DealerResponseDTO</span> — password field excluded</li>
+        <li>Swagger @Schema annotations on all fields</li>
+        <li>Separation of entity from API contract</li>
+        <li>Service layer maps Entity ↔ DTO</li>
+      </ul>
+      <div class="code">// Password never exposed in response
+FarmerResponseDTO(id, name, email,
+  phone, location, cropType,
+  accountNumber, active)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: AOP -->
+<div class="slide slide-6">
+  <h2>🔍 AOP - Aspect Oriented Programming</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>LoggingAspect (All Services)</h3>
+      <div class="code">@Aspect @Component
+public class LoggingAspect {
+
+  @Around("within(..controller..*)")
+  public Object logAround(
+      ProceedingJoinPoint jp) {
+    // Log method entry + args
+    // Execute method
+    // Log exit + execution time
+    // Log exceptions
+  }
+}</div>
+    </div>
+    <div class="card">
+      <h3>What AOP Captures</h3>
+      <ul>
+        <li>✅ Method entry with arguments</li>
+        <li>✅ Method exit with execution time (ms)</li>
+        <li>✅ All exceptions with stack context</li>
+        <li>✅ Applied to all controllers & services</li>
+        <li>✅ Zero business logic pollution</li>
+        <li>✅ Centralized cross-cutting concern</li>
+      </ul>
+      <br>
+      <div class="code">→ Entering: createFarmer() args: [...]
+← Exiting: createFarmer() in 45ms
+✗ Exception in login(): Invalid password</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: Validation -->
+<div class="slide slide-7">
+  <h2>✅ Bean Validation</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Validation Annotations Used</h3>
+      <ul>
+        <li><span class="highlight">@NotBlank</span> — required string fields</li>
+        <li><span class="highlight">@Email</span> — valid email format</li>
+        <li><span class="highlight">@Size(min,max)</span> — length constraints</li>
+        <li><span class="highlight">@Pattern</span> — regex (10-digit phone)</li>
+        <li><span class="highlight">@Positive</span> — quantity, amount > 0</li>
+        <li><span class="highlight">@Min / @Max</span> — rating 1–5</li>
+        <li><span class="highlight">@NotNull</span> — required object fields</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Error Response Format</h3>
+      <div class="code">// 400 Bad Request
+{
+  "name": "Name is required",
+  "email": "Invalid email format",
+  "phone": "Phone must be 10 digits",
+  "password": "Min 6 characters"
+}
+
+// 409 Conflict
+{
+  "error": "Email already registered"
+}
+
+// 404 Not Found
+{
+  "error": "Farmer not found: 99"
+}</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: Testing -->
+<div class="slide slide-8">
+  <h2>🧪 Test Coverage</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Test Classes</h3>
+      <ul>
+        <li><span class="tag">FarmerServiceTest</span> — 10 test cases</li>
+        <li><span class="tag">FarmerCommandControllerTest</span> — 5 test cases</li>
+        <li><span class="tag">CropListingControllerTest</span> — 5 test cases</li>
+        <li><span class="tag">DealerServiceTest</span> — 10 test cases</li>
+        <li><span class="tag">DealerCommandControllerTest</span> — 5 test cases</li>
+        <li><span class="tag">PaymentServiceTest</span> — 5 test cases</li>
+        <li><span class="tag">AdminControllerTest</span> — 7 test cases</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Test Scenarios Covered</h3>
+      <ul>
+        <li>✅ Happy path — successful operations</li>
+        <li>✅ Duplicate email registration</li>
+        <li>✅ Invalid credentials login</li>
+        <li>✅ Entity not found (404)</li>
+        <li>✅ Facebook token login</li>
+        <li>✅ Payment + Receipt + Invoice generation</li>
+        <li>✅ Report filtering by type/date</li>
+      </ul>
+      <br>
+      <div class="code">mvn test jacoco:report
+# Report: target/site/jacoco/index.html</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: Swagger -->
+<div class="slide slide-9">
+  <h2>📖 Swagger / OpenAPI Documentation</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Swagger UI URLs</h3>
+      <ul>
+        <li>Farmer: <span class="highlight">localhost:8081/swagger-ui/index.html</span></li>
+        <li>Dealer: <span class="highlight">localhost:8082/swagger-ui/index.html</span></li>
+        <li>Transaction: <span class="highlight">localhost:8083/swagger-ui/index.html</span></li>
+        <li>Admin: <span class="highlight">localhost:8084/swagger-ui/index.html</span></li>
+      </ul>
+      <br>
+      <h3>OpenAPI JSON</h3>
+      <ul>
+        <li>localhost:8081/v3/api-docs</li>
+        <li>localhost:8082/v3/api-docs</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Swagger Annotations Used</h3>
+      <div class="code">@Tag(name = "Farmer Commands")
+@Operation(summary = "Register farmer")
+@Schema(description = "Farmer request")
+@ApiResponse(responseCode = "201")
+
+// All controllers annotated
+// All DTOs have @Schema
+// All fields have examples</div>
+      <br>
+      <p>SpringDoc OpenAPI 2.3.0 integrated in all 4 services. Interactive testing directly from browser.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: SonarQube -->
+<div class="slide slide-10">
+  <h2>🔬 SonarQube Static Code Analysis</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Setup</h3>
+      <ul>
+        <li>SonarQube plugin in all pom.xml files</li>
+        <li>JaCoCo XML reports configured</li>
+        <li>sonar-project.properties per service</li>
+      </ul>
+      <br>
+      <div class="code"># Run SonarQube analysis
+mvn sonar:sonar \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.login=&lt;token&gt;</div>
+    </div>
+    <div class="card">
+      <h3>What SonarQube Checks</h3>
+      <ul>
+        <li>🐛 Bugs — null pointer, resource leaks</li>
+        <li>🔐 Security — SQL injection, XSS</li>
+        <li>💩 Code Smells — duplications, complexity</li>
+        <li>📊 Coverage — JaCoCo integration</li>
+        <li>🔄 Duplications — copy-paste detection</li>
+        <li>📏 Maintainability — cognitive complexity</li>
+      </ul>
+      <br>
+      <div class="code"># Coverage report
+mvn test jacoco:report
+# Open: target/site/jacoco/index.html</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: Security -->
+<div class="slide slide-11">
+  <h2>🔐 Security Implementation</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>JWT Authentication Flow</h3>
+      <ul>
+        <li>1. User registers with email + password</li>
+        <li>2. Login returns JWT token</li>
+        <li>3. Token included in Authorization header</li>
+        <li>4. JwtUtil validates token on each request</li>
+        <li>5. Email + Role extracted from claims</li>
+      </ul>
+      <br>
+      <div class="code">Authorization: Bearer eyJhbGci...
+
+// Token contains:
+{ "sub": "email", "role": "FARMER" }</div>
+    </div>
+    <div class="card">
+      <h3>Security Config (All Services)</h3>
+      <div class="code">@Bean
+SecurityFilterChain filterChain(
+    HttpSecurity http) {
+  http.csrf(csrf -> csrf.disable())
+    .sessionManagement(sm ->
+      sm.sessionCreationPolicy(STATELESS))
+    .authorizeHttpRequests(auth ->
+      auth.requestMatchers(
+        "/swagger-ui/**",
+        "/v3/api-docs/**",
+        "/actuator/**").permitAll()
+      .anyRequest().authenticated())
+    .addFilterBefore(jwtFilter, ...);
+}</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: RabbitMQ -->
+<div class="slide slide-12">
+  <h2>🐰 RabbitMQ - Event Driven Architecture</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Payment Event Flow</h3>
+      <ul>
+        <li>1. Dealer records payment via API</li>
+        <li>2. PaymentEvent saved to MySQL (Event Sourcing)</li>
+        <li>3. Event published to <span class="highlight">cropdeal.payment.events</span> queue</li>
+        <li>4. Receipt generated for farmer</li>
+        <li>5. Invoice generated for dealer</li>
+        <li>6. Graceful degradation if RabbitMQ down</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Configuration</h3>
+      <div class="code">// RabbitConfig.java
+@Bean Queue paymentEventsQueue() {
+  return new Queue(
+    "cropdeal.payment.events", true);
+}
+
+// PaymentService.java
+try {
+  rabbitTemplate.convertAndSend(
+    "cropdeal.payment.events", event);
+} catch (Exception e) {
+  // Graceful degradation
+  log.warn("RabbitMQ unavailable");
+}</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: Summary -->
+<div class="slide slide-13">
+  <h2>✅ Implementation Summary</h2>
+  <div class="grid-3">
+    <div class="card center">
+      <h3>🏗️ Architecture</h3>
+      <ul style="text-align:left">
+        <li>6 Microservices</li>
+        <li>Service Discovery (Eureka)</li>
+        <li>Externalized Config</li>
+        <li>MySQL per service</li>
+      </ul>
+    </div>
+    <div class="card center">
+      <h3>🎯 Design Patterns</h3>
+      <ul style="text-align:left">
+        <li>CQRS</li>
+        <li>Event Sourcing</li>
+        <li>Federated Identity</li>
+        <li>AOP Logging</li>
+        <li>DTO Pattern</li>
+      </ul>
+    </div>
+    <div class="card center">
+      <h3>🔧 Best Practices</h3>
+      <ul style="text-align:left">
+        <li>Bean Validation</li>
+        <li>Swagger/OpenAPI</li>
+        <li>JaCoCo Coverage</li>
+        <li>SonarQube Analysis</li>
+        <li>JWT Security</li>
+        <li>RabbitMQ Events</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <p class="center" style="color:#66bb6a; font-size:20px;">
+    🌾 CropDeal — Empowering Farmers with Direct Market Access
+  </p>
+</div>
+
+<div class="slide-num" id="slideNum">1 / 13</div>
+<div class="nav">
+  <button onclick="changeSlide(-1)">◀ Prev</button>
+  <button onclick="changeSlide(1)">Next ▶</button>
+</div>
+
+<script>
+  let current = 1;
+  const total = 13;
+
+  function changeSlide(dir) {
+    document.querySelector('.slide-' + current).classList.remove('active');
+    current = Math.max(1, Math.min(total, current + dir));
+    document.querySelector('.slide-' + current).classList.add('active');
+    document.getElementById('slideNum').textContent = current + ' / ' + total;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>

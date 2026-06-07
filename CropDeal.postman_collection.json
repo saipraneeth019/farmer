@@ -1,0 +1,527 @@
+{
+  "info": {
+    "name": "CropDeal Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth Service",
+      "item": [
+        {
+          "name": "Register Farmer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"farmer1@gmail.com\",\n  \"password\": \"password123\",\n  \"role\": \"FARMER\"\n}" }
+          }
+        },
+        {
+          "name": "Register Dealer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"dealer1@gmail.com\",\n  \"password\": \"password123\",\n  \"role\": \"DEALER\"\n}" }
+          }
+        },
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin1@gmail.com\",\n  \"password\": \"password123\",\n  \"role\": \"ADMIN\"\n}" }
+          }
+        },
+        {
+          "name": "Login Farmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('token', res.token); console.log('Token saved: FARMER'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"farmer1@gmail.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Login Dealer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('token', res.token); console.log('Token saved: DEALER'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"dealer1@gmail.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('token', res.token); console.log('Token saved: ADMIN'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin1@gmail.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Validate Token",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/validate",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{token}}\"\n}" }
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/users",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get User by Email",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/user/farmer1@gmail.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Farmer Service (FARMER or ADMIN token)",
+      "item": [
+        {
+          "name": "Create Farmer Profile",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/farmers",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"farmer1@gmail.com\",\n  \"phone\": \"9876543210\",\n  \"location\": \"Hyderabad\",\n  \"cropType\": \"Tomato\",\n  \"accountNumber\": \"ACC001\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Farmers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/farmers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Farmer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/farmers/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Farmers by Crop Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/farmers?cropType=Tomato",
+              "query": [{ "key": "cropType", "value": "Tomato" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Farmer",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/farmers/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ravi Kumar Updated\",\n  \"phone\": \"9123456789\",\n  \"location\": \"Bangalore\",\n  \"cropType\": \"Rice\",\n  \"accountNumber\": \"ACC001\"\n}" }
+          }
+        },
+        {
+          "name": "Toggle Farmer Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/farmers/1/status?active=false",
+              "query": [{ "key": "active", "value": "false" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Delete Farmer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/farmers/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Delete All Farmers",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/farmers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Crop Listings (FARMER or ADMIN token)",
+      "item": [
+        {
+          "name": "Publish Crop Listing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/crops",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"farmerId\": 1,\n  \"cropName\": \"Tomato\",\n  \"cropCategory\": \"Vegetable\",\n  \"quantity\": 500.0,\n  \"unit\": \"kg\",\n  \"location\": \"Hyderabad\",\n  \"status\": \"AVAILABLE\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Crops",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/crops",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Crop by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/crops/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Crops by Farmer ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/crops?farmerId=1",
+              "query": [{ "key": "farmerId", "value": "1" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Search Crops by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/crops?cropName=Tomato",
+              "query": [{ "key": "cropName", "value": "Tomato" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Crop Listing",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/crops/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"cropName\": \"Tomato\",\n  \"cropCategory\": \"Vegetable\",\n  \"quantity\": 300.0,\n  \"unit\": \"kg\",\n  \"location\": \"Bangalore\",\n  \"status\": \"AVAILABLE\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Crop Listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/crops/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Dealer Service (DEALER or ADMIN token)",
+      "item": [
+        {
+          "name": "Create Dealer Profile",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/dealers",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Suresh Reddy\",\n  \"email\": \"dealer1@gmail.com\",\n  \"phone\": \"9876543210\",\n  \"location\": \"Hyderabad\",\n  \"subscribedCropType\": \"Tomato\",\n  \"accountNumber\": \"ACC002\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Dealers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dealers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Dealer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dealers/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Search Dealers by Crop Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dealers/search?cropType=Tomato",
+              "query": [{ "key": "cropType", "value": "Tomato" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Dealer",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/dealers/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Suresh Reddy Updated\",\n  \"phone\": \"9123456789\",\n  \"location\": \"Bangalore\",\n  \"subscribedCropType\": \"Rice\",\n  \"accountNumber\": \"ACC002\",\n  \"active\": true\n}" }
+          }
+        },
+        {
+          "name": "Subscribe to Crop Type",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/dealers/1/subscribe?cropType=Wheat",
+              "query": [{ "key": "cropType", "value": "Wheat" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Toggle Dealer Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/dealers/1/status?active=false",
+              "query": [{ "key": "active", "value": "false" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Delete Dealer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/dealers/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Delete All Dealers",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/dealers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Transaction Service (FARMER, DEALER or ADMIN token)",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"farmerId\": 1,\n  \"dealerId\": 1,\n  \"farmerName\": \"Ravi Kumar\",\n  \"dealerName\": \"Suresh Reddy\",\n  \"cropType\": \"Tomato\",\n  \"quantity\": 100.0,\n  \"amount\": 5000.00\n}" }
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Receipts by Farmer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/receipts/farmer/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Invoices by Dealer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/invoices/dealer/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin Service (ADMIN token only)",
+      "item": [
+        {
+          "name": "Create Report",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/reports",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"orderNumber\": \"ORD001\",\n  \"type\": \"PAYMENT\",\n  \"description\": \"Payment report for Q1\",\n  \"reportDate\": \"2025-01-15\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Reports",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/reports",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Reports by Order Number",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports?orderNumber=ORD001",
+              "query": [{ "key": "orderNumber", "value": "ORD001" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Reports by Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports?type=PAYMENT",
+              "query": [{ "key": "type", "value": "PAYMENT" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Reports by Date Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports?from=2025-01-01&to=2025-12-31",
+              "query": [
+                { "key": "from", "value": "2025-01-01" },
+                { "key": "to", "value": "2025-12-31" }
+              ]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Add Dealer Rating",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/ratings",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"dealerId\": 1,\n  \"rating\": 4,\n  \"review\": \"Good service and timely payments\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Ratings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/ratings",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Ratings by Dealer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/ratings/dealer/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Admin Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/health",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+=== AUTH SERVICE ===
+
+Register Farmer
+POST http://localhost:8080/api/auth/register
+Body:
+{
+  "email": "farmer1@gmail.com",
+  "password": "pass123",
+  "role": "FARMER"
+}
+
+Register Dealer
+POST http://localhost:8080/api/auth/register
+Body:
+{
+  "email": "dealer1@gmail.com",
+  "password": "pass123",
+  "role": "DEALER"
+}
+
+Login Farmer
+POST http://localhost:8080/api/auth/login
+Body:
+{
+  "email": "farmer1@gmail.com",
+  "password": "pass123"
+}
+
+Login Dealer
+POST http://localhost:8080/api/auth/login
+Body:
+{
+  "email": "dealer1@gmail.com",
+  "password": "pass123"
+}
+
+Login Admin
+POST http://localhost:8080/api/auth/login
+Body:
+{
+  "email": "admin@cropdeal.com",
+  "password": "admin@123"
+}
+
+Validate Token
+POST http://localhost:8080/api/auth/validate
+Body:
+{
+  "token": "{{token}}"
+}
+
+List Users
+GET http://localhost:8080/api/auth/users
+Body: (none)
+
+=== FARMER SERVICE ===
+
+Create Farmer Profile
+POST http://localhost:8080/api/farmers
+Body:
+{
+  "name": "Ravi Kumar",
+  "email": "farmer1@gmail.com",
+  "phone": "9876543210",
+  "location": "Hyderabad",
+  "cropType": "Tomato",
+  "accountNumber": "ACC001"
+}
+
+Get All Farmers
+GET http://localhost:8080/api/farmers
+Body: (none)
+
+Get Farmer by ID
+GET http://localhost:8080/api/farmers/1
+Body: (none)
+
+Get Farmers by Crop Type
+GET http://localhost:8080/api/farmers?cropType=Tomato
+Body: (none)
+
+Update Farmer
+PUT http://localhost:8080/api/farmers/1
+Body:
+{
+  "name": "Ravi Kumar Updated",
+  "email": "farmer1@gmail.com",
+  "phone": "9876543210",
+  "location": "Bangalore",
+  "cropType": "Wheat",
+  "accountNumber": "ACC001"
+}
+
+Toggle Farmer Status
+PATCH http://localhost:8080/api/farmers/1/status?active=false
+Body: (none)
+
+Delete Farmer
+DELETE http://localhost:8080/api/farmers/1
+Body: (none)
+
+Publish Crop Listing
+POST http://localhost:8080/api/crops
+Body:
+{
+  "cropName": "Tomato",
+  "cropCategory": "Vegetable",
+  "quantity": 100.0,
+  "unit": "kg",
+  "location": "Hyderabad",
+  "status": "AVAILABLE",
+  "farmerId": 1
+}
+
+Get All Crops
+GET http://localhost:8080/api/crops
+Body: (none)
+
+Get Crop by ID
+GET http://localhost:8080/api/crops/1
+Body: (none)
+
+Get Crops by Farmer ID
+GET http://localhost:8080/api/crops?farmerId=1
+Body: (none)
+
+Update Crop
+PUT http://localhost:8080/api/crops/1
+Body:
+{
+  "cropName": "Tomato",
+  "cropCategory": "Vegetable",
+  "quantity": 150.0,
+  "unit": "kg",
+  "location": "Bangalore",
+  "status": "AVAILABLE"
+}
+
+Delete Crop
+DELETE http://localhost:8080/api/crops/1
+Body: (none)
+
+=== DEALER SERVICE ===
+
+Create Dealer Profile
+POST http://localhost:8080/api/dealers
+Body:
+{
+  "name": "Suresh Traders",
+  "email": "dealer1@gmail.com",
+  "phone": "8888888888",
+  "location": "Chennai",
+  "subscribedCropType": "Tomato",
+  "accountNumber": "ACC002"
+}
+
+Get All Dealers
+GET http://localhost:8080/api/dealers
+Body: (none)
+
+Get Dealer by ID
+GET http://localhost:8080/api/dealers/1
+Body: (none)
+
+Update Dealer
+PUT http://localhost:8080/api/dealers/1
+Body:
+{
+  "name": "Suresh Traders Updated",
+  "phone": "8888888888",
+  "location": "Mumbai",
+  "subscribedCropType": "Wheat",
+  "accountNumber": "ACC002",
+  "active": true
+}
+
+Subscribe to Crop Type
+POST http://localhost:8080/api/dealers/1/subscribe?cropType=Tomato
+Body: (none)
+
+Toggle Dealer Status
+PATCH http://localhost:8080/api/dealers/1/status?active=false
+Body: (none)
+
+Delete Dealer
+DELETE http://localhost:8080/api/dealers/1
+Body: (none)
+
+=== ADMIN SERVICE ===
+
+Create Report
+POST http://localhost:8080/api/admin/reports
+Body:
+{
+  "orderNumber": "ORD001",
+  "type": "SALES",
+  "reportDate": "2026-05-11",
+  "generatedBy": "admin@cropdeal.com",
+  "summary": "Monthly sales report"
+}
+
+Get All Reports
+GET http://localhost:8080/api/admin/reports
+Body: (none)
+
+Get Reports by Type
+GET http://localhost:8080/api/admin/reports?type=SALES
+Body: (none)
+
+Get Reports by Date Range
+GET http://localhost:8080/api/admin/reports?from=2026-01-01&to=2026-12-31
+Body: (none)
+
+Add Dealer Rating
+POST http://localhost:8080/api/admin/ratings
+Body:
+{
+  "dealerId": 1,
+  "farmerId": 1,
+  "rating": 4,
+  "review": "Good dealer, fast delivery"
+}
+
+Get Ratings by Dealer ID
+GET http://localhost:8080/api/admin/ratings/dealer/1
+Body: (none)
+
+Admin Health Check
+GET http://localhost:8080/api/admin/health
+Body: (none)
